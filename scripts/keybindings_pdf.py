@@ -14,7 +14,7 @@ COMMANDS = 'dts/pomodoro_commands.h'
 OUTPUT = 'docs/Keybindings.pdf'
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {'default_layer': 'Basis', 'lower_layer': 'Lower', 'raise_layer': 'Raise',
-         'lighting_layer': 'Lighting'}
+         'lighting_layer': 'Lighting', 'function_layer': 'Fn'}
 KEYS = {
     'BSPC': 'Lösch links', 'DEL': 'Entf', 'RET': 'Enter', 'TAB': 'Tab', 'ESC': 'Esc',
     'LCTRL': 'Strg', 'LSHFT': 'Shift', 'LGUI': 'Win', 'RALT': 'AltGr', 'SPACE': 'Leer',
@@ -23,7 +23,13 @@ KEYS = {
     'COMMA': ',', 'DOT': '.', 'LS(N1)': '!', 'LS(N2)': '"', 'LS(N4)': '$', 'LS(N5)': '%',
     'LS(N7)': '/', 'LS(N8)': '(', 'LS(N9)': ')', 'LS(N0)': '=', 'LS(EQUAL)': '`',
     'RA(N7)': '{', 'RA(N8)': '[', 'RA(N9)': ']', 'RA(N0)': '}',
+    'LS(N3)': '§', 'LS(N6)': '&', 'MINUS': 'ß', 'LS(MINUS)': '?', 'RA(MINUS)': '\\',
+    'LS(GRAVE)': '°', 'EQUAL': '´', 'BSLH': '#', 'RA(Q)': '@', 'RA(E)': '€',
+    'NUBS': '<', 'LS(NUBS)': '>', 'RA(NUBS)': '|', 'LS(COMMA)': ';', 'LS(DOT)': ':',
     'UP': 'Hoch', 'DOWN': 'Runter', 'LEFT': 'Links', 'RIGHT': 'Rechts',
+    'HOME': 'Pos1', 'END': 'Ende', 'INS': 'Einfg', 'PG_UP': 'Bild ↑', 'PG_DN': 'Bild ↓',
+    'CAPS': 'Caps Lock', 'PSCRN': 'Druck', 'SLCK': 'Rollen', 'PAUSE_BREAK': 'Pause',
+    'K_APP': 'Menü', 'LALT': 'Alt',
     'C_VOL_UP': 'Lauter', 'C_VOL_DN': 'Leiser', 'C_PP': 'Play/Pause',
     'C_NEXT': 'Nächster', 'C_PREV': 'Voriger',
 }
@@ -163,7 +169,12 @@ def render(layout):
     pdf.rect(0, height - 62, width, 62, fill=1, stroke=0)
     text(margin, height - 29, 'Corne · Tastenbelegung', 22, white, True)
     text(margin, height - 47, 'Aktive ZMK-Belegungen · Deutsch (QWERTZ)', 10, white)
-    text(margin, 23, '· = übernimmt darunter    × = deaktiviert    ^ und ` sind ggf. Tottasten', 9)
+    text(margin, 23, '· = übernimmt darunter    × = deaktiviert    ^ ´ ` sind ggf. Tottasten', 9)
+    # Find the physical Fn key from the Raise binding rather than duplicating its position.
+    layer_map = dict(layers)
+    if 'Fn' in layer_map and 'Fn' in layer_map.get('Raise', []):
+        fn_key = layer_map['Basis'][layer_map['Raise'].index('Fn')]
+        text(width / 2, 23, f'Fn: Raise + {fn_key} halten    Deutsche Zahlenreihe: Shift + Lower', 9)
 
     n_grid_rows = (len(layers) + 1) // 2
     n_combo_rows = (len(combos) + 1) // 2

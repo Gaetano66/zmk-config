@@ -14,6 +14,13 @@ git config --local core.hooksPath .githooks
 
 Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook die PDF aus dem **Git-Index** und nimmt sie in denselben Commit auf. Auch Änderungen am Generator lösen eine Prüfung aus. Unveränderte Belegungen erzeugen keine neue PDF-Revision. Web-Änderungen und Commits mit `--no-verify` umgehen den lokalen Hook.
 
+## Symbole, Navigation und Fn
+
+- **Lower** behält `1` bis `0`. Auf denselben Positionen liegen mit **Raise** `! ? § $ % & / ( ) =`. `?` liegt wie gewünscht auf der `2`; das normale deutsche `"` erreichst du weiterhin über **Shift + Lower + 2-Position**.
+- **Raise** bündelt außerdem `ß`, `@`, `€`, die eckigen und geschweiften Klammern sowie `<`, `|`, `>`, `\`, `#`, `;` und `:`. `Raise + J` ist direktes Enter; die Enter-Combo bleibt erhalten.
+- Auf **Lower** liegen rund um die Pfeile `Pos1`, `Ende`, `Bild ↑/↓`, `Einfg` und `Entf`.
+- **Raise + V** halten für **Fn**: `F1` bis `F12` liegen in der ganzen oberen Reihe von links nach rechts. Dazu kommen `Druck`, `Rollen`, `Pause`, `Caps Lock`, die Menütaste und linkes `Alt`.
+
 ## Pomodoro
 
 - Auf **Lighting** (`Lower` + `Raise`) startet `O` eine Fokusphase. Erneutes `O` beendet die Sitzung sofort, auch während der Pause. Der nächste Start beginnt mit der vollen Fokuszeit. `P` startet den Fokus jederzeit neu.

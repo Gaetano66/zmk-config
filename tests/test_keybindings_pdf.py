@@ -21,12 +21,22 @@ class KeybindingsPDF(unittest.TestCase):
 
     def test_layout_and_combos(self):
         layers, combos, conditions = pdf.parse(self.source, self.commands)
-        self.assertEqual([len(keys) for _, keys in layers], [42] * 4)
+        self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
         self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise', 'AltGr'])
         self.assertEqual(layers[1][1][11], 'ü')
         self.assertEqual(layers[3][1][10], 'Pomo Neustart')
         self.assertIn(('P + Lösch links', 'Entf', 'Basis', 50), combos)
         self.assertEqual(conditions, [('Lower + Raise', 'Lighting')])
+
+    def test_paired_number_symbol_positions_and_function_row(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Lower'][1:11], list('1234567890'))
+        self.assertEqual(layers['Raise'][1:12], list('!?§$%&/()=ß'))
+        self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
+        self.assertEqual(layers['Raise'][28], 'Fn')  # V, held with Raise
+        self.assertEqual(layers['Fn'][:12], [f'F{i}' for i in range(1, 13)])
+        self.assertEqual(layers['Lower'][18:22], ['Pos1', 'Bild ↑', 'Hoch', 'Bild ↓'])
+        self.assertEqual(layers['Lower'][30:36], ['Ende', 'Links', 'Runter', 'Rechts', 'Einfg', 'Entf'])
 
     def test_live_bindings_not_comments_and_reproducible(self):
         doc = pdf.render(pdf.parse(self.source, self.commands))
