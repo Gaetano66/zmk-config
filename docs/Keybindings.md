@@ -18,7 +18,8 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 
 - **Lower** behält `1` bis `0`. Auf denselben Positionen liegen mit **Raise** `! ? § $ % & / ( ) =`. `?` liegt wie gewünscht auf der `2`; das normale deutsche `"` erreichst du weiterhin über **Shift + Lower + 2-Position**.
 - **Raise** bündelt außerdem `ß`, `@`, `€`, die eckigen und geschweiften Klammern sowie `<`, `|`, `>`, `\`, `#`, `;` und `:`. `Raise + J` ist direktes Enter; die Enter-Combo bleibt erhalten.
-- Auf **Lower** liegen rund um die Pfeile `Pos1`, `Ende`, `Bild ↑/↓`, `Einfg` und `Entf`. Strg bleibt Strg; die fünf Bluetooth-Profile sind auswählbar, aber keine Taste löscht Kopplungen.
+- **Entf:** `Raise` kurz antippen, loslassen und direkt danach erneut drücken und halten. Einfaches Halten aktiviert wie bisher `Raise`, zwei kurze Tipper löschen nichts. Die alte `Lower`-Position ist wieder `Esc`; die Combo `P` + `Backspace` bleibt erhalten.
+- Auf **Lower** liegen rund um die Pfeile `Pos1`, `Ende`, `Bild ↑/↓` und `Einfg`. Strg bleibt Strg; die fünf Bluetooth-Profile sind auswählbar, aber keine Taste löscht Kopplungen.
 - **Raise + V** halten für **Fn**: `F1` bis `F12` liegen in der ganzen oberen Reihe von links nach rechts. Dazu kommen `Druck`, `Rollen`, `Pause`, `Caps Lock`, die Menütaste und linkes `Alt`.
 
 ## Pomodoro
