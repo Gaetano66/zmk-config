@@ -75,8 +75,8 @@ def parse(keymap, commands):
             return KEYS.get(arg, arg[1:] if re.fullmatch(r'N[0-9]', arg) else arg)
         if verb == '&mo' and arg.isdecimal():
             return names[int(arg)]
-        if verb == '&raise_tap_hold':
-            return 'Raise / Entf'
+        if verb == '&raise_fn':
+            return 'Raise / Fn'
         if verb == '&pomodoro':
             idx = defines.get(arg, int(arg) if arg.isdecimal() else -1)
             if 0 <= idx < len(POMO):
@@ -172,13 +172,9 @@ def render(layout):
     text(margin, height - 29, 'Corne · Tastenbelegung', 22, white, True)
     text(margin, height - 47, 'Aktive ZMK-Belegungen · Deutsch (QWERTZ)', 10, white)
     text(margin, 23, '· = übernimmt darunter    × = deaktiviert    ^ ´ ` sind ggf. Tottasten', 9)
-    # Find the physical Fn key from the Raise binding rather than duplicating its position.
-    layer_map = dict(layers)
-    if 'Raise / Entf' in layer_map.get('Basis', []):
-        text(margin, 36, 'Entf: Raise antippen und direkt danach gedrückt halten.', 9)
-    if 'Fn' in layer_map and 'Fn' in layer_map.get('Raise', []):
-        fn_key = layer_map['Basis'][layer_map['Raise'].index('Fn')]
-        text(width / 2, 23, f'Fn: Raise + {fn_key} halten    Deutsche Zahlenreihe: Shift + Lower', 9)
+    if 'Raise / Fn' in dict(layers).get('Basis', []):
+        text(margin, 36, 'Fn: Raise zweimal tippen (eine Taste) oder antippen und erneut halten.', 9)
+    text(width / 2, 23, 'Deutsche Zahlenreihe: Shift + Lower', 9)
 
     n_grid_rows = (len(layers) + 1) // 2
     n_combo_rows = (len(combos) + 1) // 2

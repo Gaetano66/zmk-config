@@ -22,7 +22,7 @@ class KeybindingsPDF(unittest.TestCase):
     def test_layout_and_combos(self):
         layers, combos, conditions = pdf.parse(self.source, self.commands)
         self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
-        self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise / Entf', 'AltGr'])
+        self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise / Fn', 'AltGr'])
         self.assertEqual(layers[1][1][11], 'ü')
         self.assertEqual(layers[1][1][12], '·')  # Lower inherits Ctrl; no unpair command.
         self.assertNotRegex(pdf.strip_comments(self.source), r'\bBT_CLR(?:_ALL)?\b')
@@ -35,20 +35,20 @@ class KeybindingsPDF(unittest.TestCase):
         self.assertEqual(layers['Lower'][1:11], list('1234567890'))
         self.assertEqual(layers['Raise'][1:12], list('!?§$%&/()=ß'))
         self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
-        self.assertEqual(layers['Raise'][28], 'Fn')  # V, held with Raise
+        self.assertEqual(layers['Raise'][28], '·')  # V is no longer the Fn selector.
         self.assertEqual(layers['Fn'][:12], [f'F{i}' for i in range(1, 13)])
         self.assertEqual(layers['Lower'][18:22], ['Pos1', 'Bild ↑', 'Hoch', 'Bild ↓'])
-        self.assertEqual(layers['Lower'][30:36], ['Ende', 'Links', 'Runter', 'Rechts', 'Einfg', '·'])
+        self.assertEqual(layers['Lower'][30:36], ['Ende', 'Links', 'Runter', 'Rechts', 'Einfg', 'Entf'])
 
-    def test_raise_delete_requires_a_held_second_press(self):
+    def test_raise_gestures_select_fn_without_changing_delete(self):
         source = pdf.strip_comments(self.source)
-        dance = pdf.body(source, 'raise_tap_hold')
-        self.assertEqual(pdf.prop(dance, 'bindings'), '&mo 2 &raise_delete_hold DEL 0')
-        self.assertEqual(pdf.prop(dance, 'tapping-term-ms'), '240')
-        hold = pdf.body(source, 'raise_delete_hold')
-        self.assertIn('flavor = "tap-preferred"', hold)
-        self.assertRegex(hold, r'bindings\s*=\s*<&kp>,\s*<&none>;')
-        self.assertEqual(pdf.prop(hold, 'tapping-term-ms'), '160')
+        gesture = pdf.body(source, 'raise_fn')
+        self.assertEqual(pdf.prop(gesture, 'bindings'), '&mo 2 &raise_fn_second 4 4')
+        self.assertEqual(pdf.prop(gesture, 'tapping-term-ms'), '240')
+        second = pdf.body(source, 'raise_fn_second')
+        self.assertIn('flavor = "hold-preferred"', second)
+        self.assertRegex(second, r'bindings\s*=\s*<&mo>,\s*<&sl>;')
+        self.assertEqual(pdf.prop(second, 'tapping-term-ms'), '160')
 
     def test_live_bindings_not_comments_and_reproducible(self):
         doc = pdf.render(pdf.parse(self.source, self.commands))

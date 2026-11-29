@@ -20,19 +20,19 @@
 
 / {
         behaviors {
-                raise_delete_hold: raise_delete_hold {
+                raise_fn_second: raise_fn_second {
                         compatible = "zmk,behavior-hold-tap";
                         #binding-cells = <2>;
                         tapping-term-ms = <160>;
-                        flavor = "tap-preferred";
-                        bindings = <&kp>, <&none>;
+                        flavor = "hold-preferred";
+                        bindings = <&mo>, <&sl>;
                 };
 
-                raise_tap_hold: raise_tap_hold {
+                raise_fn: raise_fn {
                         compatible = "zmk,behavior-tap-dance";
                         #binding-cells = <0>;
                         tapping-term-ms = <240>;
-                        bindings = <&mo 2 &raise_delete_hold DEL 0>;
+                        bindings = <&mo 2 &raise_fn_second 4 4>;
                 };
         };
 
@@ -74,16 +74,16 @@
                 compatible = "zmk,keymap";
 
                 default_layer {
-                        // Base (DE); tap Raise, then press and hold again for Del.
+                        // Base (DE)
                         // | Tab  |  Q   |  W   |  E   |  R   |  T   ||  Z   |  U   |  I   |  O   |  P   | Bksp |
                         // | Ctrl |  A   |  S   |  D   |  F   |  G   ||  H   |  J   |  K   |  L   |  ö   |  ä   |
                         // |Shift |  Y   |  X   |  C   |  V   |  B   ||  N   |  M   |  ,   |  .   |  -   | Esc  |
-                        //                      | GUI  |Lower |Space ||Space |Raise | RAlt |
+                        //                      | GUI  |Lower |Space ||Space |R/Fn  | RAlt |
                         bindings = <
    &kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
    &kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
    &kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
-                  &kp LGUI &mo 1 &kp SPACE &kp SPACE &raise_tap_hold &kp RALT
+                  &kp LGUI &mo 1 &kp SPACE &kp SPACE &raise_fn &kp RALT
                         >;
                 };
                 lower_layer {
@@ -91,12 +91,12 @@
                         // . = transparent; Play = play/pause
                         // | Tab  |  1   |  2   |  3   |  4   |  5   ||  6   |  7   |  8   |  9   |  0   |  ü   |
                         // |  .   | BT1  | BT2  | BT3  | BT4  | BT5  || Home | PgUp |  Up  | PgDn |  ö   |  ä   |
-                        // |Shift | Vol+ | Vol- | Play | Next | Prev || End  | Left | Down |Right | Ins  |  .   |
+                        // |Shift | Vol+ | Vol- | Play | Next | Prev || End  | Left | Down |Right | Ins  | Del  |
                         //                      | GUI  |  .   |Space ||Space |  .   | RAlt |
                         bindings = <
    &kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8   &kp N9     &kp N0   &kp LBKT
    &trans     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp HOME &kp PG_UP &kp UP   &kp PG_DN &kp SEMI &kp SQT
-   &kp LSHFT  &kp C_VOL_UP &kp C_VOL_DN &kp C_PP    &kp C_NEXT  &kp C_PREV     &kp END  &kp LEFT  &kp DOWN &kp RIGHT &kp INS  &trans
+   &kp LSHFT  &kp C_VOL_UP &kp C_VOL_DN &kp C_PP    &kp C_NEXT  &kp C_PREV     &kp END  &kp LEFT  &kp DOWN &kp RIGHT &kp INS  &kp DEL
                                     &kp LGUI     &trans       &kp SPACE    &kp SPACE  &trans   &kp RALT
                         >;
                 };
@@ -106,12 +106,12 @@
                         // Shift + Lower retains the standard German number-row symbols.
                         // |  °   |  !   |  ?   |  §   |  $   |  %   ||  &   |  /   |  (   |  )   |  =   |  ß   |
                         // | Ctrl |  ^   |  [   |  {   |  @   |  €   ||  -   |Enter |  }   |  ]   |  ´   |  #   |
-                        // |Shift |  <   | Pipe |  >   |  Fn  |  \   ||  _   |  +   |  ;   |  :   |  *   |  ~   |
+                        // |Shift |  <   | Pipe |  >   |  .   |  \   ||  _   |  +   |  ;   |  :   |  *   |  ~   |
                         //                      | GUI  |  .   |Space ||Space |  .   | RAlt |
                         bindings = <
    &kp LS(GRAVE) &kp LS(N1) &kp LS(MINUS) &kp LS(N3) &kp LS(N4) &kp LS(N5)     &kp LS(N6)   &kp LS(N7) &kp LS(N8)    &kp LS(N9)  &kp LS(N0)   &kp MINUS
    &kp LCTRL     &kp GRAVE  &kp RA(N8)    &kp RA(N7) &kp RA(Q)  &kp RA(E)      &kp FSLH     &kp RET    &kp RA(N0)    &kp RA(N9)  &kp EQUAL    &kp BSLH
-   &kp LSHFT     &kp NUBS   &kp RA(NUBS)  &kp LS(NUBS) &mo 4   &kp RA(MINUS)  &kp LS(FSLH) &kp RBKT   &kp LS(COMMA) &kp LS(DOT) &kp LS(RBKT) &kp RA(RBKT)
+   &kp LSHFT     &kp NUBS   &kp RA(NUBS)  &kp LS(NUBS) &trans  &kp RA(MINUS)  &kp LS(FSLH) &kp RBKT   &kp LS(COMMA) &kp LS(DOT) &kp LS(RBKT) &kp RA(RBKT)
                              &kp LGUI &trans   &kp SPACE &kp SPACE   &trans    &kp RALT
                         >;
                 };
@@ -132,7 +132,7 @@
                         >;
                 };
                 function_layer {
-                        // Fn (hold Raise + V); . inherits from Raise and Base
+                        // Fn: double-tap Raise for one key, or tap then hold for multiple keys.
                         // | F1   | F2   | F3   | F4   | F5   | F6   || F7   | F8   | F9   | F10  | F11  | F12  |
                         // |  .   | Caps |  .   |  "   |  `   |  .   ||Print |Scroll|Pause | Menu |  .   |  .   |
                         // |  .   |  .   |  .   |  .   |  .   |  .   ||  .   |  .   |  .   |  .   |  .   |  .   |
