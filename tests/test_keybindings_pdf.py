@@ -24,6 +24,8 @@ class KeybindingsPDF(unittest.TestCase):
         self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
         self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise', 'AltGr'])
         self.assertEqual(layers[1][1][11], 'ü')
+        self.assertEqual(layers[1][1][12], '·')  # Lower inherits Ctrl; no unpair command.
+        self.assertNotRegex(pdf.strip_comments(self.source), r'\bBT_CLR(?:_ALL)?\b')
         self.assertEqual(layers[3][1][10], 'Pomo Neustart')
         self.assertIn(('P + Lösch links', 'Entf', 'Basis', 50), combos)
         self.assertEqual(conditions, [('Lower + Raise', 'Lighting')])

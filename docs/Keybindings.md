@@ -18,13 +18,13 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 
 - **Lower** behält `1` bis `0`. Auf denselben Positionen liegen mit **Raise** `! ? § $ % & / ( ) =`. `?` liegt wie gewünscht auf der `2`; das normale deutsche `"` erreichst du weiterhin über **Shift + Lower + 2-Position**.
 - **Raise** bündelt außerdem `ß`, `@`, `€`, die eckigen und geschweiften Klammern sowie `<`, `|`, `>`, `\`, `#`, `;` und `:`. `Raise + J` ist direktes Enter; die Enter-Combo bleibt erhalten.
-- Auf **Lower** liegen rund um die Pfeile `Pos1`, `Ende`, `Bild ↑/↓`, `Einfg` und `Entf`.
+- Auf **Lower** liegen rund um die Pfeile `Pos1`, `Ende`, `Bild ↑/↓`, `Einfg` und `Entf`. Strg bleibt Strg; die fünf Bluetooth-Profile sind auswählbar, aber keine Taste löscht Kopplungen.
 - **Raise + V** halten für **Fn**: `F1` bis `F12` liegen in der ganzen oberen Reihe von links nach rechts. Dazu kommen `Druck`, `Rollen`, `Pause`, `Caps Lock`, die Menütaste und linkes `Alt`.
 
 ## Pomodoro
 
 - Auf **Lighting** (`Lower` + `Raise`) startet `O` eine Fokusphase. Erneutes `O` beendet die Sitzung sofort, auch während der Pause. Der nächste Start beginnt mit der vollen Fokuszeit. `P` startet den Fokus jederzeit neu.
-- Nach dem Fokus folgt die Pause. Nur in dieser Phase läuft bei eingeschaltetem RGB eine Regenbogenwelle über Tasten und Unterboden beider Hälften. Bei Stopp oder nach Ablauf der Pause gilt wieder die normale RGB-Einstellung.
+- Nach dem Fokus folgt die Pause. Nur in dieser Phase läuft bei eingeschaltetem RGB eine Regenbogenwelle über die Tasten beider Hälften. Bei Stopp oder nach Ablauf der Pause gilt wieder die normale RGB-Einstellung. Die sechs Unterboden-LEDs pro Hälfte bleiben in allen Modi dunkel.
 - Links steht der Countdown unter der Katze. Während des Fokus tippt sie am animierten Mini-Laptop.
 
 Manuell aktualisieren: `.venv/bin/python scripts/keybindings_pdf.py`.

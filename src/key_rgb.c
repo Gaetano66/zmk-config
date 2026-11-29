@@ -21,7 +21,7 @@ BUILD_ASSERT(DT_PROP(PROXY, chain_length) == STRIP_PIXELS);
 BUILD_ASSERT(DT_PROP(STRIP, chain_length) == STRIP_PIXELS);
 BUILD_ASSERT((int)STRIP_PIXELS == (int)POMO_RGB_LEDS);
 
-/* Volatile across boots; six underglow LEDs are visible by default. */
+/* Volatile across boots; the switch LEDs are off by default in normal mode. */
 static atomic_t keys_enabled;
 
 static int update_rgb(const struct device *dev, struct led_rgb *pixels, size_t count) {
@@ -39,7 +39,7 @@ static int update_rgb(const struct device *dev, struct led_rgb *pixels, size_t c
             brightness = CONFIG_ZMK_RGB_UNDERGLOW_BRT_MIN +
                          (CONFIG_ZMK_RGB_UNDERGLOW_BRT_MAX - CONFIG_ZMK_RGB_UNDERGLOW_BRT_MIN) *
                              brightness / 100;
-            for (size_t i = 0; i < count; ++i) {
+            for (size_t i = UNDERGLOW_PIXELS; i < count; ++i) {
                 struct pomodoro_color c = pomodoro_break_color(IS_ENABLED(CONFIG_SHIELD_CORNE_RIGHT),
                                                                i, break_elapsed, brightness * 255 / 100);
                 frame[i] = (struct led_rgb){.r = c.r, .g = c.g, .b = c.b};
@@ -52,7 +52,7 @@ static int update_rgb(const struct device *dev, struct led_rgb *pixels, size_t c
     if (mode || pct != POMO_RGB_INACTIVE) {
         const bool right = IS_ENABLED(CONFIG_SHIELD_CORNE_RIGHT);
         unsigned tick = k_uptime_get_32() / 100;
-        for (size_t i = 0; i < count; ++i) {
+        for (size_t i = UNDERGLOW_PIXELS; i < count; ++i) {
             unsigned g = pomodoro_rgb_gain(right, i, pct);
             if (mode) {
                 g = g * fx_gain(mode, i, tick) / 255;

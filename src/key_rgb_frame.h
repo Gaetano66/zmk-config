@@ -12,8 +12,13 @@ static inline int key_rgb_frame(struct led_rgb *out, const struct led_rgb *in,
     if (count != STRIP_PIXELS) {
         return -EINVAL;
     }
-    size_t lit = keys_enabled ? count : UNDERGLOW_PIXELS;
-    memcpy(out, in, lit * sizeof(*out));
-    memset(out + lit, 0, (count - lit) * sizeof(*out));
+    /* The hidden LEDs still occupy chain slots; do not shift the switch pixels. */
+    memset(out, 0, UNDERGLOW_PIXELS * sizeof(*out));
+    size_t key_bytes = (STRIP_PIXELS - UNDERGLOW_PIXELS) * sizeof(*out);
+    if (keys_enabled) {
+        memcpy(out + UNDERGLOW_PIXELS, in + UNDERGLOW_PIXELS, key_bytes);
+    } else {
+        memset(out + UNDERGLOW_PIXELS, 0, key_bytes);
+    }
     return 0;
 }

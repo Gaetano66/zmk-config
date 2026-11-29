@@ -16,7 +16,7 @@ int main(void) {
     for (int enabled = 0; enabled <= 1; ++enabled) {
         assert(key_rgb_frame(out, input, 27, enabled) == 0);
         for (int i = 0; i < 27; ++i) {
-            struct led_rgb expected = enabled || i < 6 ? original[i] : (struct led_rgb){0};
+            struct led_rgb expected = enabled && i >= UNDERGLOW_PIXELS ? original[i] : (struct led_rgb){0};
             assert(!memcmp(&out[i], &expected, sizeof expected));
         }
         memset(out, 0xff, sizeof out); /* A physical strip driver may overwrite its input. */
