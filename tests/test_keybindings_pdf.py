@@ -42,8 +42,8 @@ class KeybindingsPDF(unittest.TestCase):
         self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
         self.assertEqual(layers['Raise'][28], '·')  # V is no longer the Fn selector.
         self.assertEqual(layers['Fn'][:12], [f'F{i}' for i in range(1, 13)])
-        self.assertEqual(layers['Lower'][18:22], ['Pos1', 'Bild ↑', 'Hoch', 'Bild ↓'])
-        self.assertEqual(layers['Lower'][30:36], ['Ende', 'Links', 'Runter', 'Rechts', 'Einfg', 'Entf'])
+        self.assertEqual(layers['Lower'][18:22], ['Pos1', 'Links', 'Hoch', 'Rechts'])
+        self.assertEqual(layers['Lower'][30:36], ['Ende', 'Bild ↑', 'Runter', 'Bild ↓', 'Einfg', 'Entf'])
 
     def test_raise_gestures_select_fn_without_changing_delete(self):
         source = pdf.strip_comments(self.source)
