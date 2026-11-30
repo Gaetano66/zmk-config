@@ -39,29 +39,26 @@
         combos {
                 compatible = "zmk,combos";
 
-                combo_jlk_enter {
+                /* No layer filter: these chords use physical positions on every layer. */
+                combo_jk_enter {
                         timeout-ms = <50>;
-                        key-positions = <19 20 21>; /* J K L */
+                        key-positions = <19 20>; /* J K */
                         bindings = <&kp RET>;
-                        layers = <0>;
                 };
                 combo_lk_backspace {
                         timeout-ms = <50>;
                         key-positions = <20 21>; /* K L */
                         bindings = <&kp BSPC>;
-                        layers = <0>;
                 };
                 combo_sfd_escape {
                         timeout-ms = <50>;
                         key-positions = <14 15 16>; /* S D F */
                         bindings = <&kp ESC>;
-                        layers = <0>;
                 };
                 combo_p_backspace_delete {
                         timeout-ms = <50>;
                         key-positions = <10 11>; /* P + Backspace */
                         bindings = <&kp DEL>;
-                        layers = <0>;
                 };
         };
 
