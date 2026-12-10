@@ -76,7 +76,8 @@ class KeybindingsPDF(unittest.TestCase):
     def test_paired_number_symbol_positions_and_function_row(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][1:11], list('1234567890'))
-        self.assertEqual(layers['Raise'][1:12], list('!?§$%&/··=ß'))
+        self.assertEqual(layers['Raise'][1:11], list('!?§$%&/··='))
+        self.assertEqual(layers['Raise'][11], layers['Basis'][11])
         self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
         self.assertEqual(layers['Raise'][28], '·')  # V is no longer the Fn selector.
         self.assertEqual(layers['Fn'][:12], [f'F{i}' for i in range(1, 13)])

@@ -101,12 +101,12 @@
                 raise_layer {
                         // Raise (right inner thumb, DE)
                         // . = transparent; Shift + Lower keeps German number-row symbols.
-                        // |  °   |  !   |  ?   |  §   |  $   |  %   ||  &   |  /   |  .   |  .   |  =   |  ß   |
+                        // |  °   |  !   |  ?   |  §   |  $   |  %   ||  &   |  /   |  .   |  .   |  =   | Bksp |
                         // | Ctrl |  <   |  {   |  [   |  (   | Pipe ||  ~   |  )   |  ]   |  }   |  >   |  #   |
                         // |Shift |  .   |  .   |  .   |  .   |  \   ||  _   |  +   |  .   |  .   |  *   |  ~   |
                         //                      | GUI  |Space |  .   ||  .   |Space | RAlt |
                         bindings = <
-   &kp LS(GRAVE) &kp LS(N1) &kp LS(MINUS) &kp LS(N3) &kp LS(N4) &kp LS(N5)      &kp LS(N6)   &kp LS(N7) &trans &trans &kp LS(N0)   &kp MINUS
+   &kp LS(GRAVE) &kp LS(N1) &kp LS(MINUS) &kp LS(N3) &kp LS(N4) &kp LS(N5)      &kp LS(N6)   &kp LS(N7) &trans &trans &kp LS(N0)   &kp BSPC
    &kp LCTRL     &kp NUBS   &kp RA(N7)    &kp RA(N8) &kp LS(N8) &kp RA(NUBS)   &kp RA(RBKT) &kp LS(N9) &kp RA(N9) &kp RA(N0) &kp LS(NUBS) &kp BSLH
    &kp LSHFT     &trans     &trans        &trans     &trans     &kp RA(MINUS)   &kp LS(FSLH) &kp RBKT   &trans &trans &kp LS(RBKT) &kp RA(RBKT)
                              &kp LGUI &kp SPACE &trans  &trans &kp SPACE &kp RALT
