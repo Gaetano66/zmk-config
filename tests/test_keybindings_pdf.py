@@ -23,7 +23,6 @@ class KeybindingsPDF(unittest.TestCase):
         layers, combos, conditions = pdf.parse(self.source, self.commands)
         self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
         self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise / Fn', 'AltGr'])
-        self.assertEqual(layers[1][1][11], 'ü')
         self.assertEqual(layers[1][1][12], '·')  # Lower inherits Ctrl; no unpair command.
         self.assertNotRegex(pdf.strip_comments(self.source), r'\bBT_CLR(?:_ALL)?\b')
         self.assertEqual(layers[3][1][10], 'Pomo Neustart')
@@ -39,10 +38,20 @@ class KeybindingsPDF(unittest.TestCase):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Basis'][35], 'Entf')
 
+    def test_lower_umlaut_positions_and_backspace(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Lower'][11], layers['Basis'][11])
+        self.assertEqual(layers['Lower'][22:24], ['×', 'ü'])
+
+    def test_raise_removed_symbols_fall_through(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        removed = (8, 9, 14, 15, 18, 20, 21, 25, 26, 27, 32, 33)
+        self.assertEqual([layers['Raise'][i] for i in removed], ['·'] * len(removed))
+
     def test_paired_number_symbol_positions_and_function_row(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][1:11], list('1234567890'))
-        self.assertEqual(layers['Raise'][1:12], list('!?§$%&/()=ß'))
+        self.assertEqual(layers['Raise'][1:12], list('!?§$%&/··=ß'))
         self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
         self.assertEqual(layers['Raise'][28], '·')  # V is no longer the Fn selector.
         self.assertEqual(layers['Fn'][:12], [f'F{i}' for i in range(1, 13)])
