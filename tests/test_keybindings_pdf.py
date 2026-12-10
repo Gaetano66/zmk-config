@@ -45,8 +45,13 @@ class KeybindingsPDF(unittest.TestCase):
 
     def test_raise_removed_symbols_fall_through(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
-        removed = (8, 9, 14, 15, 16, 18, 20, 21, 25, 26, 27, 32, 33)
+        removed = (8, 9, 25, 26, 27, 32, 33)
         self.assertEqual([layers['Raise'][i] for i in removed], ['·'] * len(removed))
+
+    def test_raise_middle_row_has_brackets_and_no_enter(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Raise'][12:24],
+                         ['Strg', '<', '{', '[', '(', '|', '~', ')', ']', '}', '>', '#'])
 
     def test_bluetooth_profiles_are_on_lighting_bottom_left(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
