@@ -35,6 +35,10 @@ class KeybindingsPDF(unittest.TestCase):
         ])
         self.assertEqual(conditions, [('Lower + Raise', 'Lighting')])
 
+    def test_basis_bottom_right_is_delete(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Basis'][35], 'Entf')
+
     def test_paired_number_symbol_positions_and_function_row(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][1:11], list('1234567890'))

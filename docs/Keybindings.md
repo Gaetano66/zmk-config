@@ -16,6 +16,7 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 
 ## Symbole, Navigation und Fn
 
+- **Basis:** Die rechte Außentaste der unteren Buchstabenreihe sendet `Entf` statt `Esc`. `Esc` bleibt über `S + D + F` erreichbar.
 - **Lower** behält `1` bis `0`. Auf denselben Positionen liegen mit **Raise** `! ? § $ % & / ( ) =`. `?` liegt wie gewünscht auf der `2`; das normale deutsche `"` erreichst du weiterhin über **Shift + Lower + 2-Position**.
 - **Raise** bündelt außerdem `ß`, `@`, `€`, die eckigen und geschweiften Klammern sowie `<`, `|`, `>`, `\`, `#`, `;` und `:`. `Raise + J` ist direktes Enter.
 - **Combos** gelten auf allen Ebenen und beziehen sich auf die physischen Tasten der Basisebene: `J + K` → Enter, `K + L` → Backspace, `S + D + F` → Esc, `P + Backspace` → Entf.
