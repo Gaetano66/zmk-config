@@ -16,11 +16,11 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 
 ## Symbole, Navigation und Fn
 
-- **Basis:** Die rechte Außentaste der unteren Buchstabenreihe sendet `Entf` statt `Esc`. `Esc` bleibt über `S + D + F` erreichbar.
+- **Basis:** Die mittlere Daumentaste ist auf beiden Hälften die Leertaste. Die innere Daumentaste links aktiviert Lower, die innere rechts Raise/Fn. Die rechte Außentaste der unteren Buchstabenreihe sendet `Entf`; `Esc` bleibt über `S + D + F` erreichbar.
 - **Lower** behält `1` bis `0`. Oben rechts liegt die Rücktaste, auf der Basis-`ä`-Position liegt `ß` und die Basis-`ö`-Position ist deaktiviert.
 - **Raise** legt `! ? § $ % & /` auf die Positionen `1` bis `7` und `=` auf die `0`. Die mittlere Reihe ist `Strg < { [ ( |` links und `~ ) ] } > #` rechts. Enter bleibt als Combo `J + K` verfügbar. Das normale deutsche `"`, `(` und `)` sind auch über **Shift + Lower** auf den Zahlenpositionen `2`, `8` und `9` verfügbar.
 - **Combos** gelten auf allen Ebenen und beziehen sich auf die physischen Tasten der Basisebene: `J + K` → Enter, `K + L` → Backspace, `S + D + F` → Esc, `P + Backspace` → Entf.
-- Auf **Lower** liegen die Pfeile auf `J` (links), `K` (hoch), `L` (rechts) und `,` (runter). `M` ist `Bild ↑`, `.` ist `Bild ↓`. `Pos1`, `Ende`, `Einfg` und `Entf` bleiben an ihren Positionen; Strg bleibt Strg.
+- Auf **Lower** ist `Y` jetzt **Leiser** und `X` **Lauter**. Die Pfeile liegen auf `J` (links), `K` (hoch), `L` (rechts) und `,` (runter). `M` ist `Bild ↑`, `.` ist `Bild ↓`. `Pos1`, `Ende`, `Einfg` und `Entf` bleiben an ihren Positionen; Strg bleibt Strg.
 - **Bluetooth:** Auf **Lighting** (beide Layer-Daumentasten halten) wählen `Y`, `X`, `C`, `V`, `B` die Profile 1 bis 5. Keine Taste löscht Kopplungen.
 - **Fn:** `Raise` zweimal kurz antippen, um Fn für die nächste Taste zu aktivieren. Alternativ einmal antippen und direkt danach erneut drücken und halten: Fn bleibt bis zum Loslassen aktiv. Einfaches Halten ohne vorheriges Antippen aktiviert wie bisher Raise. `F1` bis `F12` liegen oben von links nach rechts; dazu kommen `Druck`, `Rollen`, `Pause`, `Caps Lock`, die Menütaste und linkes `Alt`.
 

@@ -22,7 +22,7 @@ class KeybindingsPDF(unittest.TestCase):
     def test_layout_and_combos(self):
         layers, combos, conditions = pdf.parse(self.source, self.commands)
         self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
-        self.assertEqual(layers[0][1][36:], ['Win', 'Lower', 'Leer', 'Leer', 'Raise / Fn', 'AltGr'])
+        self.assertEqual(layers[0][1][36:], ['Win', 'Leer', 'Lower', 'Raise / Fn', 'Leer', 'AltGr'])
         self.assertEqual(layers[1][1][12], '·')  # Lower inherits Ctrl; no unpair command.
         self.assertNotRegex(pdf.strip_comments(self.source), r'\bBT_CLR(?:_ALL)?\b')
         self.assertEqual(layers[3][1][10], 'Pomo Neustart')
@@ -37,6 +37,16 @@ class KeybindingsPDF(unittest.TestCase):
     def test_basis_bottom_right_is_delete(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Basis'][35], 'Entf')
+
+    def test_middle_thumb_keys_stay_space_on_lower_and_raise(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        for name in ('Lower', 'Raise'):
+            with self.subTest(layer=name):
+                self.assertEqual(layers[name][36:], ['Win', 'Leer', '·', '·', 'Leer', 'AltGr'])
+
+    def test_lower_swaps_volume_down_and_up(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Lower'][25:27], ['Leiser', 'Lauter'])
 
     def test_lower_sharp_s_and_backspace(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
