@@ -55,7 +55,7 @@ class KeybindingsPDF(unittest.TestCase):
 
     def test_raise_removed_symbols_fall_through(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
-        removed = (8, 9, 25, 26, 27, 32, 33)
+        removed = (25, 26, 27, 32, 33)
         self.assertEqual([layers['Raise'][i] for i in removed], ['·'] * len(removed))
 
     def test_raise_middle_row_has_brackets_and_no_enter(self):
@@ -76,7 +76,7 @@ class KeybindingsPDF(unittest.TestCase):
     def test_paired_number_symbol_positions_and_function_row(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][1:11], list('1234567890'))
-        self.assertEqual(layers['Raise'][1:11], list('!?§$%&/··='))
+        self.assertEqual(layers['Raise'][:11], list("°!\"§$%&/=?'"))
         self.assertEqual(layers['Raise'][11], layers['Basis'][11])
         self.assertIn('&kp LS(MINUS)', pdf.body(pdf.strip_comments(self.source), 'raise_layer'))
         self.assertEqual(layers['Raise'][28], '·')  # V is no longer the Fn selector.

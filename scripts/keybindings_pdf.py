@@ -24,7 +24,7 @@ KEYS = {
     'LS(N7)': '/', 'LS(N8)': '(', 'LS(N9)': ')', 'LS(N0)': '=', 'LS(EQUAL)': '`',
     'RA(N7)': '{', 'RA(N8)': '[', 'RA(N9)': ']', 'RA(N0)': '}',
     'LS(N3)': '§', 'LS(N6)': '&', 'MINUS': 'ß', 'LS(MINUS)': '?', 'RA(MINUS)': '\\',
-    'LS(GRAVE)': '°', 'EQUAL': '´', 'BSLH': '#', 'RA(Q)': '@', 'RA(E)': '€',
+    'LS(GRAVE)': '°', 'EQUAL': '´', 'BSLH': '#', 'LS(BSLH)': "'", 'RA(Q)': '@', 'RA(E)': '€',
     'NUBS': '<', 'LS(NUBS)': '>', 'RA(NUBS)': '|', 'LS(COMMA)': ';', 'LS(DOT)': ':',
     'UP': 'Hoch', 'DOWN': 'Runter', 'LEFT': 'Links', 'RIGHT': 'Rechts',
     'HOME': 'Pos1', 'END': 'Ende', 'INS': 'Einfg', 'PG_UP': 'Bild ↑', 'PG_DN': 'Bild ↓',
