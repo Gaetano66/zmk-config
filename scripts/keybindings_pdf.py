@@ -172,37 +172,46 @@ def render(layout):
     text(margin, height - 29, 'Corne · Tastenbelegung', 22, white, True)
     text(margin, height - 47, 'Aktive ZMK-Belegungen · Deutsch (QWERTZ)', 10, white)
     text(margin, 23, '· = übernimmt darunter    × = deaktiviert    ^ ´ ` sind ggf. Tottasten', 9)
-    if 'Raise / Fn' in dict(layers).get('Basis', []):
-        text(margin, 36, 'Fn: Raise zweimal tippen (eine Taste) oder antippen und erneut halten.', 9)
     text(width / 2, 23, 'Deutsche Zahlenreihe: Shift + Lower', 9)
 
-    n_grid_rows = (len(layers) + 1) // 2
-    n_combo_rows = (len(combos) + 1) // 2
-    grid_top = height - 86
-    combo_bottom = 44
-    grid_bottom = combo_bottom + 16 * n_combo_rows + (32 if combos else 0) + 14 * len(conditions) + 10
-    panel_height = (grid_top - grid_bottom) / n_grid_rows
-    row_height = min(25, (panel_height - 30) / 4)
-    if row_height < 17:
-        raise ValueError('Tasten und Combos passen nicht lesbar auf eine A4-Seite')
-    for i, (name, entries) in enumerate(layers):
-        draw_layer(name, entries, margin + (i % 2) * (panel + gap), grid_top - (i // 2) * panel_height,
-                   row_height)
+    notes = []
+    if 'Raise / Fn' in dict(layers).get('Basis', []):
+        notes.append('Fn: Raise zweimal tippen (eine Taste) oder antippen und erneut halten.')
+    notes.extend(f'{target}: {source} gleichzeitig halten.' for source, target in conditions)
+    for i, note in enumerate(notes):
+        text(margin, 37 + 13 * i, note, 9, ink, True)
 
-    y = grid_bottom - 2
-    for source, target in conditions:
-        text(margin, y, f'{target}: {source} gleichzeitig halten.', 10, ink, True)
-        y -= 14
+    n_grid_rows = (len(layers) + bool(combos) + 1) // 2
+    grid_top = height - 88
+    grid_bottom = 38 + 13 * len(notes)
+    panel_height = (grid_top - grid_bottom) / n_grid_rows
+    row_height = min(25, (panel_height - 22) / 4)
+    if row_height < 17 or (combos and 23 + 20 * len(combos) > panel_height):
+        raise ValueError('Tasten und Combos passen nicht lesbar auf eine A4-Seite')
+
+    def panel_origin(i):
+        return margin + (i % 2) * (panel + gap), grid_top - (i // 2) * panel_height
+
+    for i, (name, entries) in enumerate(layers):
+        draw_layer(name, entries, *panel_origin(i), row_height)
+
     if combos:
-        text(margin, y - 5, 'Combos · Tasten gleichzeitig drücken', 11, teal, True)
+        x, y = panel_origin(len(layers))
+        text(x, y, 'Combos', 13, teal, True)
+        text(x, y - 15, 'Physische Tasten der Basis gleichzeitig drücken.', 9)
         for i, (chord, action, scope, timeout) in enumerate(combos):
-            x = margin + (i % 2) * (panel + gap)
-            yy = y - 24 - (i // 2) * 16
-            contents = f'{chord}  >  {action}   ·   {scope}, {timeout} ms'
-            pdf.setFillColor(soft)
-            pdf.roundRect(x, yy - 4, panel, 14, 3, fill=1, stroke=0)
-            size = min(9, 9 * (panel - 14) / max(1, pdf.stringWidth(contents, 'Helvetica', 9)))
-            text(x + 6, yy, contents, size)
+            yy = y - 34 - 20 * i
+            pdf.setFillColor(pale)
+            pdf.roundRect(x, yy - 5, panel, 17, 3, fill=1, stroke=0)
+            scope = 'Alle Ebenen' if scope == 'Alle' else scope
+            for value, offset, limit, bold in (
+                (chord, 7, 126, True), (action, 157, 86, True),
+                (f'{scope} · {timeout} ms', 254, panel - 261, False),
+            ):
+                font = 'Helvetica-Bold' if bold else 'Helvetica'
+                size = min(10, 10 * limit / max(1, pdf.stringWidth(value, font, 10)))
+                text(x + offset, yy, value, size, bold=bold)
+            text(x + 137, yy, '→', 10, teal)
     pdf.showPage()
     pdf.save()
     return buffer.getvalue()

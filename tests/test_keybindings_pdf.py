@@ -65,6 +65,18 @@ class KeybindingsPDF(unittest.TestCase):
         self.assertTrue(doc.startswith(b'%PDF-'))
         self.assertEqual(len(re.findall(rb'/Type\s*/Page\b', doc)), 1)
 
+    @unittest.skipUnless(shutil.which('pdftotext'), 'Poppler is not installed')
+    def test_pdf_shows_all_combos_in_a_dedicated_panel_beside_fn(self):
+        doc = pdf.render(pdf.parse(self.source, self.commands))
+        text = subprocess.check_output(['pdftotext', '-layout', '-', '-'], input=doc).decode()
+        self.assertRegex(text, r'(?m)^Fn\s+Combos\s*$')
+        self.assertIn('Physische Tasten der Basis', text)
+        text = re.sub(r'[^\S\n]*\+[^\S\n]*', ' + ', text)
+        for chord, action in [('J + K', 'Enter'), ('K + L', 'Lösch links'),
+                              ('S + D + F', 'Esc'), ('P + Lösch links', 'Entf')]:
+            self.assertRegex(text, rf'{re.escape(chord)}[^\n]*{re.escape(action)}'
+                                   r'[^\n]*Alle Ebenen · 50 ms')
+
     def test_layout_geometry_fails_closed(self):
         with self.assertRaisesRegex(ValueError, '42'):
             pdf.parse(self.source.replace('&kp TAB', '', 1), self.commands)
