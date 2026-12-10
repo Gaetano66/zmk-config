@@ -63,9 +63,13 @@ class KeybindingsPDF(unittest.TestCase):
         self.assertEqual(layers['Raise'][12:24],
                          ['Strg', '<', '{', '[', '(', '|', '~', ')', ']', '}', '>', '#'])
 
+    def test_lower_calculation_keys_omit_slash(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertEqual(layers['Lower'][13:18], ['+', '-', '*', '·', '='])
+
     def test_bluetooth_profiles_are_on_lighting_bottom_left(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
-        self.assertEqual(layers['Lower'][13:18], ['·'] * 5)
+        self.assertTrue(all(not key.startswith('BT ') for key in layers['Lower']))
         self.assertEqual(layers['Basis'][25:30], list('YXCVB'))
         self.assertEqual(layers['Lighting'][25:30], [f'BT {i}' for i in range(1, 6)])
 

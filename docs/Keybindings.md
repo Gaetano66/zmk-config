@@ -17,7 +17,7 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 ## Symbole, Navigation und Fn
 
 - **Basis:** Die mittlere Daumentaste ist auf beiden Hälften die Leertaste. Die innere Daumentaste links aktiviert Lower, die innere rechts Raise/Fn. Die rechte Außentaste der unteren Buchstabenreihe sendet `Entf`; `Esc` bleibt über `S + D + F` erreichbar.
-- **Lower** behält `1` bis `0`. Oben rechts liegt die Rücktaste, auf der Basis-`ä`-Position liegt `ß` und die Basis-`ö`-Position ist deaktiviert.
+- **Lower** behält `1` bis `0`. In der mittleren Reihe links liegen `+` auf `A`, `-` auf `S`, `*` auf `D` und `=` auf `G`. `F` bleibt transparent. Oben rechts liegt die Rücktaste, auf der Basis-`ä`-Position liegt `ß` und die Basis-`ö`-Position ist deaktiviert.
 - **Raise** legt `! ? § $ % & /` auf die Positionen `1` bis `7` und `=` auf die `0`. Die mittlere Reihe ist `Strg < { [ ( |` links und `~ ) ] } > #` rechts. Enter bleibt als Combo `J + K` verfügbar. Das normale deutsche `"`, `(` und `)` sind auch über **Shift + Lower** auf den Zahlenpositionen `2`, `8` und `9` verfügbar.
 - **Combos** gelten auf allen Ebenen und beziehen sich auf die physischen Tasten der Basisebene: `J + K` → Enter, `K + L` → Backspace, `S + D + F` → Esc, `P + Backspace` → Entf.
 - Auf **Lower** ist `Y` jetzt **Leiser** und `X` **Lauter**. Die Pfeile liegen auf `J` (links), `K` (hoch), `L` (rechts) und `,` (runter). `M` ist `Bild ↑`, `.` ist `Bild ↓`. `Pos1`, `Ende`, `Einfg` und `Entf` bleiben an ihren Positionen; Strg bleibt Strg.
