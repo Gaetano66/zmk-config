@@ -23,7 +23,7 @@ class KeybindingsPDF(unittest.TestCase):
         layers, combos, conditions = pdf.parse(self.source, self.commands)
         self.assertEqual([len(keys) for _, keys in layers], [42] * 5)
         self.assertEqual(layers[0][1][36:], ['Win', 'Leer', 'Lower', 'Raise / Fn', 'Leer', 'AltGr'])
-        self.assertEqual(layers[1][1][12], '·')  # Lower inherits Ctrl; no unpair command.
+        self.assertEqual(layers[1][1][12], 'Strg')  # Lower retains Ctrl explicitly.
         self.assertNotRegex(pdf.strip_comments(self.source), r'\bBT_CLR(?:_ALL)?\b')
         self.assertEqual(layers[3][1][10], 'Pomo Neustart')
         self.assertCountEqual(combos, [
@@ -40,18 +40,21 @@ class KeybindingsPDF(unittest.TestCase):
 
     def test_middle_thumb_keys_stay_space_on_lower_and_raise(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
-        for name in ('Lower', 'Raise'):
-            with self.subTest(layer=name):
-                self.assertEqual(layers[name][36:], ['Win', 'Leer', '·', '·', 'Leer', 'AltGr'])
+        self.assertEqual(layers['Lower'][36:], layers['Basis'][36:])
+        self.assertEqual(layers['Raise'][36:], ['Win', 'Leer', '·', '·', 'Leer', 'AltGr'])
+
+    def test_lower_has_no_transparent_keys(self):
+        layers = dict(pdf.parse(self.source, self.commands)[0])
+        self.assertNotIn('·', layers['Lower'])
 
     def test_lower_swaps_volume_down_and_up(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][25:27], ['Leiser', 'Lauter'])
 
-    def test_lower_sharp_s_and_backspace(self):
+    def test_lower_sharp_s_umlaut_u_and_backspace(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][11], layers['Basis'][11])
-        self.assertEqual(layers['Lower'][22:24], ['×', 'ß'])
+        self.assertEqual(layers['Lower'][22:24], ['ß', 'ü'])
 
     def test_raise_removed_symbols_fall_through(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
@@ -65,7 +68,7 @@ class KeybindingsPDF(unittest.TestCase):
 
     def test_lower_calculation_keys_omit_slash(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
-        self.assertEqual(layers['Lower'][13:18], ['+', '-', '*', '·', '='])
+        self.assertEqual(layers['Lower'][13:18], ['+', '-', '*', '×', '='])
 
     def test_bluetooth_profiles_are_on_lighting_bottom_left(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])

@@ -85,16 +85,16 @@
                 };
                 lower_layer {
                         // Lower (left inner thumb, DE)
-                        // . = transparent; x = disabled; Play = play/pause
+                        // x = disabled; Play = play/pause
                         // | Tab  |  1   |  2   |  3   |  4   |  5   ||  6   |  7   |  8   |  9   |  0   | Bksp |
-                        // |  .   |  +   |  -   |  *   |  .   |  =   || Home | Left |  Up  |Right |  x   |  ß   |
+                        // | Ctrl |  +   |  -   |  *   |  x   |  =   || Home | Left |  Up  |Right |  ß   |  ü   |
                         // |Shift | Vol- | Vol+ | Play | Next | Prev || End  | PgUp | Down | PgDn | Ins  | Del  |
-                        //                      | GUI  |Space |  .   ||  .   |Space | RAlt |
+                        //                      | GUI  |Space |Lower ||R/Fn  |Space | RAlt |
                         bindings = <
    &kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8   &kp N9     &kp N0   &kp BSPC
-   &trans     &kp RBKT    &kp FSLH    &kp LS(RBKT) &trans      &kp LS(N0)    &kp HOME &kp LEFT  &kp UP   &kp RIGHT &none    &kp MINUS
+   &kp LCTRL  &kp RBKT    &kp FSLH    &kp LS(RBKT) &none       &kp LS(N0)    &kp HOME &kp LEFT  &kp UP   &kp RIGHT &kp MINUS &kp LBKT
    &kp LSHFT  &kp C_VOL_DN &kp C_VOL_UP &kp C_PP    &kp C_NEXT  &kp C_PREV     &kp END  &kp PG_UP &kp DOWN &kp PG_DN &kp INS  &kp DEL
-                                    &kp LGUI     &kp SPACE    &trans      &trans     &kp SPACE &kp RALT
+                                    &kp LGUI     &kp SPACE    &mo 1       &raise_fn  &kp SPACE &kp RALT
                         >;
                 };
 
