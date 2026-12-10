@@ -38,10 +38,10 @@ class KeybindingsPDF(unittest.TestCase):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Basis'][35], 'Entf')
 
-    def test_lower_umlaut_positions_and_backspace(self):
+    def test_lower_sharp_s_and_backspace(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
         self.assertEqual(layers['Lower'][11], layers['Basis'][11])
-        self.assertEqual(layers['Lower'][22:24], ['×', 'ü'])
+        self.assertEqual(layers['Lower'][22:24], ['×', 'ß'])
 
     def test_raise_removed_symbols_fall_through(self):
         layers = dict(pdf.parse(self.source, self.commands)[0])
