@@ -20,7 +20,8 @@ Bei Änderungen an der Keymap oder den Pomodoro-Befehlsnummern erzeugt der Hook 
 - **Lower** behält `1` bis `0`. Oben rechts liegt die Rücktaste, auf der Basis-`ä`-Position liegt `ü` und die Basis-`ö`-Position ist deaktiviert.
 - **Raise** legt `! ? § $ % & /` auf die Positionen `1` bis `7` und `=` auf die `0`. Die entfernten Symbolpositionen übernehmen die darunterliegende Belegung. Das normale deutsche `"`, `(` und `)` sind weiter über **Shift + Lower** auf den Zahlenpositionen `2`, `8` und `9` verfügbar. `Raise + J` ist direktes Enter.
 - **Combos** gelten auf allen Ebenen und beziehen sich auf die physischen Tasten der Basisebene: `J + K` → Enter, `K + L` → Backspace, `S + D + F` → Esc, `P + Backspace` → Entf.
-- Auf **Lower** liegen die Pfeile auf `J` (links), `K` (hoch), `L` (rechts) und `,` (runter). `M` ist `Bild ↑`, `.` ist `Bild ↓`. `Pos1`, `Ende`, `Einfg` und `Entf` bleiben an ihren Positionen. Strg bleibt Strg; die fünf Bluetooth-Profile sind auswählbar, aber keine Taste löscht Kopplungen.
+- Auf **Lower** liegen die Pfeile auf `J` (links), `K` (hoch), `L` (rechts) und `,` (runter). `M` ist `Bild ↑`, `.` ist `Bild ↓`. `Pos1`, `Ende`, `Einfg` und `Entf` bleiben an ihren Positionen; Strg bleibt Strg.
+- **Bluetooth:** Auf **Lighting** (beide Layer-Daumentasten halten) wählen `Y`, `X`, `C`, `V`, `B` die Profile 1 bis 5. Keine Taste löscht Kopplungen.
 - **Fn:** `Raise` zweimal kurz antippen, um Fn für die nächste Taste zu aktivieren. Alternativ einmal antippen und direkt danach erneut drücken und halten: Fn bleibt bis zum Loslassen aktiv. Einfaches Halten ohne vorheriges Antippen aktiviert wie bisher Raise. `F1` bis `F12` liegen oben von links nach rechts; dazu kommen `Druck`, `Rollen`, `Pause`, `Caps Lock`, die Menütaste und linkes `Alt`.
 
 ## Pomodoro
